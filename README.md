@@ -1,0 +1,71 @@
+Barista Queue — หน้าจอคิวออเดอร์เครื่องดื่ม
+
+หน้าจอสำหรับบาริสต้าดูคิวออเดอร์ 1 ออเดอร์ต่อหน้าจอ
+  - เป็นส่วนหนึ่งของระบบ: 
+  - LINE Chatbot (Backend) 
+  - Google Sheets (DB)
+  - หน้าจอนี้ (Frontend UI)
+
+สถาปัตยกรรม
+  - ลูกค้า
+  - LINE Chatbot (LLM)
+  - Google Sheets + GAS 
+  - หน้าจอนี้ (Vercel)
+
+
+## ตั้งค่าก่อนใช้
+
+แก้ `GAS_CONFIG` ในไฟล์ `index.html`:
+
+```js
+const GAS_CONFIG = {
+  WEBAPP_URL: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec',
+  SHEET_NAME: 'Orders',
+  USE_MOCK: false,        // เปลี่ยนเป็น false เมื่อเชื่อมต่อจริง
+  REFRESH_INTERVAL: 15000 // ดึงข้อมูลใหม่ทุก 15 วินาที
+};
+
+
+ที่ฝั่ง GAS ต้องทำ
+  - doGet — ดึงออเดอร์
+  - รับ ?action=getOrders&sheet=Orders
+  - อ่านข้อมูลจาก Sheet ส่งกลับเป็น JSON array
+
+doPost — อัปเดตฟิลด์
+  - รับ JSON body: { action: "updateOrder", orderId: 701, field: "สถานะ", value: "เสร็จแล้ว", sheet: "Orders" }
+  - ค้นหาแถวตามหมายเลขออเดอร์ อัปเดตค่าฟิลด์ที่ระบุ
+
+โครงสร้าง JSON ที่ GAS ต้องส่งมา
+[
+  {
+    "id": 701,
+    "customerName": "ชื่อไลน์ลูกค้า",
+    "drinks": "อเมริกาโน่เย็นไม่หวาน 1\nชาไทยหวานน้อย 2",
+    "total": 120,
+    "status": "รับออเดอร์",
+    "paidStatus": "รอตรวจสอบ",
+    "paymentMethod": "โอนเงิน",
+    "slipTime": "2026-06-10 20:30:00",
+    "slipUrl": "https://drive.google.com/file/d/xxx/view"
+  }
+]
+
+
+
+ฟิลด์สำคัญ:
+| ฟิลด์ | ค่าที่เป็นไปได้ | ใครกรอก |
+|---|---|---|
+| `status` | รับออเดอร์, เสร็จแล้ว, ส่งแล้ว | บาริสต้า (หน้าจอนี้) |
+| `paidStatus` | รอตรวจสอบ, Y, N | บาริสต้า (หน้าจอนี้) |
+| `paymentMethod` | เงินสด, โอนเงิน, สแกนไทยช่วยไทย | แชทบอท หรือ บาริสต้า |
+| `slipUrl` | URL รูปสลิป (Google Drive) | แชทบอท |
+
+Deploy
+Push ขึ้น GitHub แล้วเชื่อมกับ Vercel — ไม่ต้องตั้งค่าอะไรเพิ่ม
+(Static site แคะไฟล์ HTML เดียว)
+
+Keyboard Shortcuts
+  - ← → : สลับออเดอร์
+  - Enter : เปิดคิดเงิน
+  - 1 : เลื่อนสถานะไปข้างหน้า
+  - Esc : ปิด modal

@@ -25,7 +25,6 @@
       --error: #ef4444;
       --ai-down: #dc2626;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Kanit', sans-serif;
@@ -36,8 +35,6 @@
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* === พื้นหลังมีชีวิต === */
     body::before {
       content: '';
       position: fixed;
@@ -55,8 +52,6 @@
       50% { opacity: 0.7; }
       100% { opacity: 1; }
     }
-
-    /* === Layout หลัก === */
     #app {
       position: relative;
       z-index: 1;
@@ -72,12 +67,11 @@
     #drinkList::-webkit-scrollbar { width: 4px; }
     #drinkList::-webkit-scrollbar-track { background: transparent; }
     #drinkList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    #orderTimeBar { flex: 0 0 auto; }
     #bottomBar { flex: 0 0 auto; }
 
-    /* === Connection Bar === */
     .conn-dot {
-      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-      flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
     }
     .conn-online { background: var(--success); box-shadow: 0 0 6px var(--success); }
     .conn-syncing {
@@ -98,7 +92,6 @@
       50% { opacity: 0.3; transform: scale(0.7); }
     }
 
-    /* === หมายเลขออเดอร์ === */
     .order-number {
       font-size: 2.8rem;
       font-weight: 900;
@@ -108,7 +101,6 @@
       letter-spacing: -1px;
     }
 
-    /* === Status Stepper === */
     .step-node {
       width: 28px; height: 28px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -127,17 +119,17 @@
       box-shadow: 0 0 12px rgba(224,145,69,0.4);
     }
     .step-node.done {
-      border-color: var(--success);
+      border-color: var(--accent);
       color: var(--bg);
-      background: var(--success);
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(224,145,69,0.25);
     }
     .step-line {
       flex: 1; height: 2px; background: var(--border);
       min-width: 20px; transition: background 0.3s ease;
     }
-    .step-line.done { background: var(--success); }
+    .step-line.done { background: var(--accent); }
 
-    /* === Drink Item === */
     .drink-item {
       border-left: 3px solid var(--accent-dark);
       background: var(--card);
@@ -166,44 +158,52 @@
       font-weight: 500;
     }
 
-    /* === ปุ่ม === */
     .btn-nav {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 12px 20px;
-      border-radius: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
       font-family: 'Kanit', sans-serif;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 1.2rem;
       cursor: pointer;
       transition: all 0.15s ease;
       user-select: none;
+      line-height: 1;
     }
     .btn-nav:active { transform: scale(0.95); background: var(--card-hover); }
     .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
 
     .btn-pay {
-      background: var(--accent);
       border: none;
       color: var(--bg);
-      padding: 14px 28px;
+      padding: 14px 20px;
       border-radius: 14px;
       font-family: 'Kanit', sans-serif;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.15s ease;
       user-select: none;
+      line-height: 1.3;
+    }
+    .btn-pay:active { transform: scale(0.95); }
+    .btn-pay.check-mode {
+      background: var(--accent);
       box-shadow: 0 4px 20px rgba(224,145,69,0.3);
     }
-    .btn-pay:active { transform: scale(0.95); box-shadow: 0 2px 10px rgba(224,145,69,0.2); }
+    .btn-pay.change-mode {
+      background: var(--border);
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .btn-pay.change-mode:active { background: var(--card-hover); }
     .btn-pay.paid {
       background: var(--success);
       box-shadow: 0 4px 20px rgba(34,197,94,0.3);
     }
 
-    /* === Payment Badge === */
     .pay-badge {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px; border-radius: 6px;
@@ -219,7 +219,6 @@
     .badge-paid { background: rgba(34,197,94,0.15); color: #4ade80; }
     .badge-unpaid { background: rgba(239,68,68,0.1); color: #f87171; }
 
-    /* === Modal === */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 100;
       background: rgba(0,0,0,0.85);
@@ -241,7 +240,6 @@
     }
     .modal-overlay.show .modal-box { transform: scale(1) translateY(0); }
 
-    /* === Toast === */
     #toastContainer {
       position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
       z-index: 200; display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -268,7 +266,6 @@
       to { opacity: 0; transform: translateY(-10px) scale(0.95); }
     }
 
-    /* === Slide Transitions === */
     .slide-right { animation: slideRight 0.28s ease-out; }
     .slide-left { animation: slideLeft 0.28s ease-out; }
     @keyframes slideRight {
@@ -280,7 +277,6 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* === Dropdown === */
     .dropdown-menu {
       position: absolute; top: 100%; left: 0; margin-top: 4px;
       background: var(--card); border: 1px solid var(--border);
@@ -298,15 +294,12 @@
     }
     .dropdown-item:hover { background: var(--card-hover); }
 
-    /* === ยอดรวม === */
     .total-amount {
       font-size: 2rem;
       font-weight: 900;
       color: var(--accent-light);
       line-height: 1;
     }
-
-    /* === ชื่อลูกค้ายาว === */
     .customer-name {
       font-size: 1.05rem;
       font-weight: 500;
@@ -316,26 +309,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
-    /* === Responsive === */
-    @media (max-width: 380px) {
-      .order-number { font-size: 2.2rem; }
-      .total-amount { font-size: 1.6rem; }
-      .btn-pay { padding: 12px 20px; font-size: 1rem; }
-    }
-    @media (min-width: 768px) {
-      #app { max-width: 520px; margin: 0 auto; }
-    }
-
-    /* === ลด motion === */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* === Slip Image === */
     .slip-img {
       width: 100%;
       max-height: 50vh;
@@ -344,23 +317,35 @@
       border: 1px solid var(--border);
       background: #fff;
     }
-
-    /* === Empty state === */
     .empty-state {
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       height: 100%; color: var(--dim); gap: 12px;
     }
+
+    @media (max-width: 380px) {
+      .order-number { font-size: 2.2rem; }
+      .total-amount { font-size: 1.6rem; }
+      .btn-pay { font-size: 0.85rem; padding: 12px 16px; }
+    }
+    @media (min-width: 768px) {
+      #app { max-width: 520px; margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
   <div id="app">
-    <!-- ========== Connection Bar ========== -->
+    <!-- Connection Bar -->
     <div id="connectionBar" class="flex items-center justify-between px-4 py-2 border-b" style="border-color: var(--border); background: var(--surface);">
       <div id="connStatus" class="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none" role="button" aria-label="สถานะการเชื่อมต่อ" tabindex="0">
         <span class="conn-dot conn-syncing" id="connDot"></span>
         <span id="connText" style="color: var(--warning);">กำลังซิงค์...</span>
-        <!-- Dropdown สำหรับ demo — ลบออกเมื่อใช้งานจริง -->
         <div class="dropdown-menu" id="connDropdown">
           <div class="dropdown-item" data-conn="online"><span class="conn-dot conn-online" style="width:6px;height:6px;margin-right:6px;"></span>Online</div>
           <div class="dropdown-item" data-conn="syncing"><span class="conn-dot conn-syncing" style="width:6px;height:6px;margin-right:6px;"></span>Syncing</div>
@@ -371,7 +356,7 @@
       <div class="text-xs font-light" style="color: var(--dim);" id="clockDisplay">--:--</div>
     </div>
 
-    <!-- ========== Order Header ========== -->
+    <!-- Order Header -->
     <header id="orderHeader" class="px-5 pt-4 pb-3">
       <div class="flex items-end justify-between mb-1">
         <div>
@@ -384,11 +369,10 @@
       <div class="flex items-center gap-3 mt-1">
         <i class="fa-solid fa-user text-xs" style="color: var(--dim);"></i>
         <span class="customer-name" id="customerName" title="">---</span>
-        <span class="text-xs ml-auto flex-shrink-0" style="color: var(--dim);" id="orderTime">--:--</span>
       </div>
     </header>
 
-    <!-- ========== Status Stepper ========== -->
+    <!-- Status Stepper -->
     <div id="statusStepper" class="px-5 py-3">
       <div class="flex items-center gap-0">
         <div class="flex flex-col items-center gap-1">
@@ -408,14 +392,16 @@
       </div>
     </div>
 
-    <!-- ========== Drink List ========== -->
-    <main id="drinkList" class="px-5 pb-2" aria-label="รายการเครื่องดื่ม">
-      <!-- แสดงผลโดย JS -->
-    </main>
+    <!-- Drink List -->
+    <main id="drinkList" class="px-5 pb-2" aria-label="รายการเครื่องดื่ม"></main>
 
-    <!-- ========== Bottom Bar ========== -->
-    <div id="bottomBar" class="px-5 pt-3 pb-4 border-t" style="border-color: var(--border); background: var(--surface);">
-      <!-- ยอดรวม + แบดจ์ -->
+    <!-- Order Time Bar -->
+    <div id="orderTimeBar" class="px-5 py-2 text-center">
+      <span class="text-xs font-medium" style="color: var(--dim);" id="orderTimeDisplay"></span>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div id="bottomBar" class="px-5 pt-2 pb-4 border-t" style="border-color: var(--border); background: var(--surface);">
       <div class="flex items-end justify-between mb-3">
         <div>
           <span class="text-xs font-medium" style="color: var(--dim);">ยอดรวม</span>
@@ -426,7 +412,6 @@
         </div>
         <div class="flex items-center gap-2 flex-wrap justify-end">
           <div class="pay-badge" id="payMethodBadge" title="แตะเพื่อเปลี่ยนวิธีชำระ">---</div>
-          <!-- Dropdown สำหรับเปลี่ยนวิธีชำระเงิน -->
           <div class="dropdown-menu" id="payMethodDropdown" style="right:0;left:auto;">
             <div class="dropdown-item" data-method="เงินสด"><i class="fa-solid fa-money-bill-wave mr-2" style="color:#4ade80;"></i>เงินสด</div>
             <div class="dropdown-item" data-method="โอนเงิน"><i class="fa-solid fa-building-columns mr-2" style="color:#60a5fa;"></i>โอนเงิน</div>
@@ -435,29 +420,31 @@
           <div class="pay-badge" id="payStatusBadge">---</div>
         </div>
       </div>
-      <!-- ปุ่ม -->
       <div class="flex items-center gap-3">
-        <button class="btn-nav flex-1" id="btnPrev" aria-label="ออเดอร์ก่อนหน้า">
-          <i class="fa-solid fa-chevron-left mr-1"></i> ก่อนหน้า
+        <button class="btn-nav" id="btnPrev" aria-label="ออเดอร์ก่อนหน้า" style="flex:0 0 auto;">
+          <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <button class="btn-pay flex-[2]" id="btnPay" aria-label="ตรวจสอบการชำระเงิน">
-          คิดเงิน
+        <button class="btn-pay check-mode" id="btnPay" aria-label="ตรวจสอบการชำระเงิน" style="flex:1 1 0;">
+          ตรวจสอบการชำระเงิน
         </button>
-        <button class="btn-nav flex-1" id="btnNext" aria-label="ออเดอร์ต่อไป">
-          ต่อไป <i class="fa-solid fa-chevron-right ml-1"></i>
+        <button class="btn-nav" id="btnNext" aria-label="ออเดอร์ต่อไป" style="flex:0 0 auto;">
+          <i class="fa-solid fa-chevron-right"></i>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ========== Payment Modal ========== -->
+  <!-- Modal: ตรวจสอบการชำระเงิน (สลิป / เงินสด / ยังไม่มีสลิป) -->
   <div class="modal-overlay" id="payModal" role="dialog" aria-modal="true" aria-label="ตรวจสอบการชำระเงิน">
-    <div class="modal-box" id="payModalContent">
-      <!-- เนื้อหาแสดงผลโดย JS -->
-    </div>
+    <div class="modal-box" id="payModalContent"></div>
   </div>
 
-  <!-- ========== Toast Container ========== -->
+  <!-- Modal: เปลี่ยนวิธีชำระเงิน (ยังไม่ชำระ) -->
+  <div class="modal-overlay" id="changeMethodModal" role="dialog" aria-modal="true" aria-label="เปลี่ยนวิธีชำระเงิน">
+    <div class="modal-box" id="changeMethodModalContent"></div>
+  </div>
+
+  <!-- Toast -->
   <div id="toastContainer" aria-live="polite"></div>
 
   <script>
@@ -465,17 +452,32 @@
     // การตั้งค่าการเชื่อมต่อ Google App Script
     // ============================================================
     const GAS_CONFIG = {
-      // ★ แทนที่ URL นี้ด้วย URL ของ GAS Web App ที่คุณ deploy ไว้
       WEBAPP_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
       SHEET_NAME: 'Orders',
-      // ★ ตั้งเป็น false เมื่อเชื่อมต่อ GAS จริง
       USE_MOCK: true,
-      // ดึงข้อมูลใหม่ทุก 15 วินาที
       REFRESH_INTERVAL: 15000
     };
 
     // ============================================================
-    // Mock Data — 5 ออเดอร์ตามที่กำหนด
+    // แผนที่ชื่อฟิลด์: ภาษาไทย (Sheet header) ←→ ภาษาอังกฤษ (JS key)
+    // ============================================================
+    const FIELD_MAP = {
+      'สถานะ': 'status',
+      'จ่ายยัง': 'paidStatus',
+      'สด/โอน/ไทยช่วยไทยพลัส': 'paymentMethod'
+    };
+
+    // ============================================================
+    // ลำดับการเปลี่ยนวิธีชำระเงิน (วนรอบ)
+    // ============================================================
+    const NEXT_METHOD = {
+      'โอนเงิน': 'เงินสด',
+      'เงินสด': 'สแกนไทยช่วยไทย',
+      'สแกนไทยช่วยไทย': 'โอนเงิน'
+    };
+
+    // ============================================================
+    // Mock Data — 5 ออเดอร์
     // ============================================================
     const MOCK_ORDERS = [
       {
@@ -487,7 +489,8 @@
         paidStatus: 'รอตรวจสอบ',
         paymentMethod: 'โอนเงิน',
         slipTime: '2026-06-10 20:30:00',
-        slipUrl: 'https://picsum.photos/seed/bankslip701/400/720'
+        slipUrl: 'https://picsum.photos/seed/bankslip701/400/720',
+        mockMinutesAgo: 35
       },
       {
         id: 702,
@@ -498,7 +501,8 @@
         paidStatus: 'รอตรวจสอบ',
         paymentMethod: 'โอนเงิน',
         slipTime: '2026-06-10 20:32:15',
-        slipUrl: 'https://picsum.photos/seed/bankslip702/400/720'
+        slipUrl: 'https://picsum.photos/seed/bankslip702/400/720',
+        mockMinutesAgo: 30
       },
       {
         id: 703,
@@ -506,10 +510,11 @@
         drinks: 'ลาเต้ร้อนหวานน้อย 1\nคาปูชิโน่ร้อน 1',
         total: 100,
         status: 'รับออเดอร์',
-        paidStatus: 'รอตรวจสอบ',
+        paidStatus: 'N',
         paymentMethod: 'สแกนไทยช่วยไทย',
-        slipTime: '',
-        slipUrl: ''
+        slipTime: '2026-06-10 20:35:00',
+        slipUrl: '',
+        mockMinutesAgo: 25
       },
       {
         id: 704,
@@ -519,8 +524,9 @@
         status: 'ส่งแล้ว',
         paidStatus: 'Y',
         paymentMethod: 'เงินสด',
-        slipTime: '',
-        slipUrl: ''
+        slipTime: '2026-06-10 20:05:00',
+        slipUrl: '',
+        mockMinutesAgo: 55
       },
       {
         id: 705,
@@ -530,8 +536,9 @@
         status: 'เสร็จแล้ว',
         paidStatus: 'N',
         paymentMethod: 'โอนเงิน',
-        slipTime: '',
-        slipUrl: ''
+        slipTime: '2026-06-10 20:45:00',
+        slipUrl: '',
+        mockMinutesAgo: 15
       }
     ];
 
@@ -540,31 +547,25 @@
     // ============================================================
     let orders = [];
     let currentIndex = 0;
-    let connectionState = 'syncing'; // online | syncing | offline | aidown
+    let connectionState = 'syncing';
     let refreshTimer = null;
     let connDropdownOpen = false;
     let payMethodDropdownOpen = false;
 
     const STATUSES = ['รับออเดอร์', 'เสร็จแล้ว', 'ส่งแล้ว'];
-    const PAY_METHODS = ['เงินสด', 'โอนเงิน', 'สแกนไทยช่วยไทย'];
 
     // ============================================================
-    // Utility Functions
+    // Utility
     // ============================================================
-
-    /** แปลง string รายการเครื่องดื่ม เป็น array */
     function parseDrinks(drinkString) {
       if (!drinkString) return [];
       return drinkString.split('\n').filter(l => l.trim()).map((line, i) => {
         const match = line.trim().match(/^(.+?)\s+(\d+)$/);
-        if (match) {
-          return { name: match[1].trim(), qty: parseInt(match[2]), num: i + 1 };
-        }
+        if (match) return { name: match[1].trim(), qty: parseInt(match[2]), num: i + 1 };
         return { name: line.trim(), qty: 1, num: i + 1 };
       });
     }
 
-    /** แปลงเวลาจาก string เป็น HH:MM */
     function formatTime(timeStr) {
       if (!timeStr) return '--:--';
       const parts = timeStr.split(' ');
@@ -572,7 +573,22 @@
       return parts[1].substring(0, 5);
     }
 
-    /** แสดง toast */
+    function getTimeAgoDisplay(timeStr) {
+      if (!timeStr) return '';
+      const orderTime = new Date(timeStr.replace(' ', 'T'));
+      const now = new Date();
+      let diffMs = now - orderTime;
+      if (diffMs < 0) diffMs = 0;
+      const diffMin = Math.floor(diffMs / 60000);
+      const timeOnly = formatTime(timeStr);
+      if (diffMin < 1) return `(เมื่อกี้)${timeOnly}`;
+      if (diffMin < 60) return `(${diffMin} นาทีมาแล้ว)${timeOnly}`;
+      const diffHr = Math.floor(diffMin / 60);
+      const remainMin = diffMin % 60;
+      if (remainMin === 0) return `(${diffHr} ชม.มาแล้ว)${timeOnly}`;
+      return `(${diffHr} ชม. ${remainMin} นาทีมาแล้ว)${timeOnly}`;
+    }
+
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -585,28 +601,16 @@
       setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3000);
     }
 
-    /** แปลง URL ของ Google Drive เป็น direct image URL */
     function driveUrlToImage(url) {
       if (!url) return '';
-      // รูปแบบ: https://drive.google.com/file/d/FILE_ID/view...
       const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (match) {
-        return `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
-      }
-      // ถ้าเป็น URL รูปภาพตรง หรือ picsum ก็ใช้เลย
+      if (match) return `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
       return url;
     }
 
     // ============================================================
-    // GAS API Functions
-    // ด้านล่างนี้คือโครงสร้างที่ใช้เชื่อมต่อกับ GAS จริง
+    // GAS API
     // ============================================================
-
-    /**
-     * ดึงข้อมูลออเดอร์ทั้งหมด
-     * GAS ด้าน backend ควรมี doGet ที่รับ ?action=getOrders
-     * แล้วส่ง JSON array ของออเดอร์กลับมา
-     */
     async function fetchOrdersFromGAS() {
       const url = `${GAS_CONFIG.WEBAPP_URL}?action=getOrders&sheet=${encodeURIComponent(GAS_CONFIG.SHEET_NAME)}`;
       const response = await fetch(url);
@@ -614,12 +618,6 @@
       return await response.json();
     }
 
-    /**
-     * อัปเดตค่าฟิลด์หนึ่งในออเดอร์
-     * GAS ด้าน backend ควรมี doPost ที่รับ JSON body:
-     * { action: "updateOrder", orderId: 701, field: "สถานะ", value: "เสร็จแล้ว" }
-     * หมายเหตุ: GAS ต้องการ Content-Type เป็น text/plain สำหรับ POST
-     */
     async function updateOrderInGAS(orderId, field, value) {
       const response = await fetch(GAS_CONFIG.WEBAPP_URL, {
         method: 'POST',
@@ -636,11 +634,20 @@
       return await response.json();
     }
 
-    /** โหลดข้อมูลออเดอร์ (mock หรือ GAS) */
     async function loadOrders() {
       if (GAS_CONFIG.USE_MOCK) {
-        // จำลองดีเลย์การโหลด
         orders = JSON.parse(JSON.stringify(MOCK_ORDERS));
+        orders.forEach(o => {
+          if (o.mockMinutesAgo !== undefined) {
+            const d = new Date(Date.now() - o.mockMinutesAgo * 60000);
+            o.slipTime = d.getFullYear() + '-' +
+              String(d.getMonth() + 1).padStart(2, '0') + '-' +
+              String(d.getDate()).padStart(2, '0') + ' ' +
+              String(d.getHours()).padStart(2, '0') + ':' +
+              String(d.getMinutes()).padStart(2, '0') + ':' +
+              String(d.getSeconds()).padStart(2, '0');
+          }
+        });
         return;
       }
       try {
@@ -654,12 +661,11 @@
       }
     }
 
-    /** อัปเดตฟิลด์ออเดอร์ (mock หรือ GAS) */
     async function updateOrderField(orderId, field, value) {
       if (GAS_CONFIG.USE_MOCK) {
-        // อัปเดตใน local array
+        const mappedField = FIELD_MAP[field] || field;
         const order = orders.find(o => o.id === orderId);
-        if (order) order[field] = value;
+        if (order) order[mappedField] = value;
         return;
       }
       try {
@@ -679,7 +685,6 @@
       connectionState = state;
       const dot = document.getElementById('connDot');
       const text = document.getElementById('connText');
-
       dot.className = 'conn-dot';
       const config = {
         online:  { cls: 'conn-online',  text: 'เชื่อมต่อแล้ว',   color: 'var(--success)' },
@@ -692,7 +697,6 @@
       text.textContent = c.text;
       text.style.color = c.color;
 
-      // แสดง/ซ่อนคำเตือนพิเศษสำหรับ AI Down
       let aiWarn = document.getElementById('aiWarnBanner');
       if (state === 'aidown') {
         if (!aiWarn) {
@@ -727,34 +731,29 @@
           </div>`;
         document.getElementById('orderNumber').textContent = '#---';
         document.getElementById('customerName').textContent = '---';
-        document.getElementById('orderTime').textContent = '--:--';
+        document.getElementById('customerName').title = '';
         document.getElementById('orderCounter').textContent = '- / -';
         document.getElementById('totalAmount').textContent = '0';
+        document.getElementById('orderTimeDisplay').textContent = '';
         renderStatusStepper(null);
         renderPaymentBadges(null);
         renderPayButton(null);
         return;
       }
 
-      // Slide animation
       const content = document.getElementById('orderHeader').parentElement;
       const animClass = direction === 'right' ? 'slide-right' : 'slide-left';
       content.classList.remove('slide-right', 'slide-left');
-      // Force reflow
       void content.offsetWidth;
       content.classList.add(animClass);
 
-      // Header
       document.getElementById('orderNumber').textContent = `#${order.id}`;
       document.getElementById('customerName').textContent = order.customerName;
       document.getElementById('customerName').title = order.customerName;
-      document.getElementById('orderTime').textContent = formatTime(order.slipTime || '');
       document.getElementById('orderCounter').textContent = `${currentIndex + 1} / ${orders.length}`;
 
-      // Status stepper
       renderStatusStepper(order);
 
-      // Drink list
       const drinks = parseDrinks(order.drinks);
       const totalCups = drinks.reduce((s, d) => s + d.qty, 0);
       drinkList.innerHTML = `
@@ -775,15 +774,15 @@
             </div>
           </div>
         `).join('')}
-        <div style="height:8px;"></div>
+        <div style="height:4px;"></div>
       `;
 
-      // Bottom bar
+      document.getElementById('orderTimeDisplay').textContent = getTimeAgoDisplay(order.slipTime);
+
       document.getElementById('totalAmount').textContent = order.total.toLocaleString();
       renderPaymentBadges(order);
       renderPayButton(order);
 
-      // Nav buttons
       document.getElementById('btnPrev').disabled = currentIndex === 0;
       document.getElementById('btnNext').disabled = currentIndex === orders.length - 1;
     }
@@ -793,12 +792,14 @@
       for (let i = 0; i < 3; i++) {
         const node = document.getElementById(`step${i}`);
         node.className = 'step-node';
-        if (i < stepIdx) {
-          node.classList.add('done');
-          node.innerHTML = '<i class="fa-solid fa-check" style="font-size:0.65rem;"></i>';
-        } else if (i === stepIdx) {
-          node.classList.add('active');
-          node.textContent = i + 1;
+        if (i <= stepIdx && stepIdx >= 0) {
+          if (i < stepIdx) {
+            node.classList.add('done');
+            node.innerHTML = '<i class="fa-solid fa-check" style="font-size:0.65rem;"></i>';
+          } else {
+            node.classList.add('active');
+            node.textContent = i + 1;
+          }
         } else {
           node.textContent = i + 1;
         }
@@ -819,7 +820,6 @@
         return;
       }
 
-      // วิธีชำระเงิน
       const methodIcons = {
         'เงินสด': 'fa-money-bill-wave',
         'โอนเงิน': 'fa-building-columns',
@@ -834,7 +834,6 @@
       methodBadge.className = `pay-badge ${methodClasses[order.paymentMethod] || ''}`;
       methodBadge.innerHTML = `<i class="fa-solid ${icon}"></i> ${order.paymentMethod}`;
 
-      // สถานะการชำระ
       if (order.paidStatus === 'Y') {
         statusBadge.className = 'pay-badge badge-paid';
         statusBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> ชำระแล้ว';
@@ -850,18 +849,39 @@
     function renderPayButton(order) {
       const btn = document.getElementById('btnPay');
       if (!order || order.paidStatus === 'Y') {
-        btn.className = 'btn-pay flex-[2] paid';
-        btn.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>ชำระแล้ว';
+        btn.className = 'btn-pay paid';
+        btn.style.flex = '1 1 0';
+        btn.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>ชำระแล้ว';
         btn.disabled = true;
+      } else if (order.paidStatus === 'รอตรวจสอบ') {
+        btn.className = 'btn-pay check-mode';
+        btn.style.flex = '1 1 0';
+        btn.innerHTML = 'ตรวจสอบการชำระเงิน';
+        btn.disabled = false;
       } else {
-        btn.className = 'btn-pay flex-[2]';
-        btn.innerHTML = 'คิดเงิน';
+        btn.className = 'btn-pay change-mode';
+        btn.style.flex = '1 1 0';
+        btn.innerHTML = 'เปลี่ยนวิธีชำระเงิน';
         btn.disabled = false;
       }
     }
 
     // ============================================================
-    // Payment Modal
+    // กดปุ่มด้านล่างตรงกลาง
+    // ============================================================
+    function onCenterButtonClick() {
+      const order = getCurrentOrder();
+      if (!order || order.paidStatus === 'Y') return;
+
+      if (order.paidStatus === 'รอตรวจสอบ') {
+        openPayModal();
+      } else {
+        openChangeMethodModal();
+      }
+    }
+
+    // ============================================================
+    // Modal: ตรวจสอบการชำระเงิน (สลิป / เงินสด / ยังไม่มีสลิป)
     // ============================================================
     function openPayModal() {
       const order = getCurrentOrder();
@@ -871,8 +891,8 @@
       const content = document.getElementById('payModalContent');
 
       const hasSlip = order.slipUrl && order.slipUrl.trim() !== '';
-      const isTransfer = order.paymentMethod === 'โอนเงิน' || order.paymentMethod === 'สแกนไทยช่วยไทย';
       const isCash = order.paymentMethod === 'เงินสด';
+      const isTransfer = !isCash;
 
       let html = `
         <div class="flex items-center justify-between mb-4">
@@ -891,7 +911,6 @@
       `;
 
       if (isCash) {
-        // === เงินสด ===
         html += `
           <div class="text-center py-6">
             <i class="fa-solid fa-money-bill-wave text-4xl mb-3" style="color:var(--success);"></i>
@@ -903,7 +922,6 @@
           </button>
         `;
       } else if (isTransfer && hasSlip) {
-        // === โอนเงิน มีสลิป ===
         const imgUrl = driveUrlToImage(order.slipUrl);
         html += `
           <div class="mb-3">
@@ -913,7 +931,7 @@
             </p>
             <img src="${imgUrl}" alt="สลิปโอนเงิน" class="slip-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
             <div class="slip-img flex items-center justify-center" style="display:none;height:200px;">
-              <span class="text-sm" style="color:var(--dim);"><i class="fa-solid fa-image-slash mr-2"></i>ไม่สามารถแสดงภาพได้</span>
+              <span class="text-sm" style="color:var(--dim);"><i class="fa-solid fa-image mr-2"></i>ไม่สามารถแสดงภาพได้</span>
             </div>
           </div>
           <div class="p-3 rounded-xl mb-4" style="background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.2);">
@@ -929,7 +947,6 @@
           </button>
         `;
       } else if (isTransfer && !hasSlip) {
-        // === โอนเงิน ยังไม่มีสลิป ===
         html += `
           <div class="text-center py-6">
             <i class="fa-solid fa-hourglass-half text-4xl mb-3" style="color:var(--warning);"></i>
@@ -963,7 +980,7 @@
         closePayModal();
         renderOrder();
         showToast(`ออเดอร์ #${order.id} ตรวจสอบสลิปแล้ว ชำระเงินเรียบร้อย`, 'success');
-      } catch (e) { /* error จะแสดงใน updateOrderField */ }
+      } catch (e) {}
     }
 
     async function confirmCashPayment() {
@@ -982,6 +999,7 @@
       if (!order) return;
       try {
         await updateOrderField(order.id, 'สด/โอน/ไทยช่วยไทยพลัส', 'เงินสด');
+        await updateOrderField(order.id, 'จ่ายยัง', 'N');
         closePayModal();
         renderOrder();
         showToast(`ออเดอร์ #${order.id} เปลี่ยนเป็นเงินสดแล้ว`, 'info');
@@ -989,38 +1007,132 @@
     }
 
     // ============================================================
+    // Modal: เปลี่ยนวิธีชำระเงิน (สำหรับสถานะ "ยังไม่ชำระ")
+    // มี 2 ปุ่ม:
+    //   ซ้าย → เปลี่ยนวิธีชำระเงิน (วนรอบ)
+    //   ขวา → ยืนยันชำระเงินตามวิธีปัจจุบัน (สีต่างกันตามวิธี)
+    // ============================================================
+    function openChangeMethodModal() {
+      const order = getCurrentOrder();
+      if (!order || order.paidStatus === 'Y') return;
+
+      const modal = document.getElementById('changeMethodModal');
+      const content = document.getElementById('changeMethodModalContent');
+
+      const currentMethod = order.paymentMethod;
+      const nextMethod = NEXT_METHOD[currentMethod];
+
+      // คอนฟิกปุ่มขวาสำหรับแต่ละวิธีชำระ
+      const completeBtnConfig = {
+        'เงินสด': {
+          text: 'ชำระเงินสด เสร็จสิ้น',
+          bg: '#22c55e',
+          color: '#ffffff',
+          shadow: 'rgba(34,197,94,0.25)'
+        },
+        'สแกนไทยช่วยไทย': {
+          text: 'สแกนไทยช่วยไทย เสร็จสิ้น',
+          bg: '#a855f7',
+          color: '#e9d5ff',
+          shadow: 'rgba(168,85,247,0.25)'
+        },
+        'โอนเงิน': {
+          text: 'โอนเงิน เสร็จสิ้น',
+          bg: '#3b82f6',
+          color: '#bfdbfe',
+          shadow: 'rgba(59,130,246,0.25)'
+        }
+      };
+      const cBtn = completeBtnConfig[currentMethod];
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold" style="color:var(--fg);">เปลี่ยนวิธีชำระเงิน</h2>
+          <button onclick="closeChangeMethodModal()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background:var(--card);color:var(--muted);border:none;cursor:pointer;font-size:1rem;" aria-label="ปิด">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="mb-5 p-3 rounded-xl" style="background:var(--card);">
+          <div class="text-xs" style="color:var(--dim);">ออเดอร์ #${order.id} · ${order.customerName}</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="text-2xl font-black" style="color:var(--accent-light);">${order.total.toLocaleString()}</span>
+            <span class="text-sm" style="color:var(--muted);">บาท</span>
+          </div>
+        </div>
+        <div class="mb-5 p-3 rounded-xl" style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);">
+          <p class="text-xs" style="color:var(--dim);">วิธีชำระปัจจุบัน</p>
+          <p class="text-sm font-semibold mt-1" style="color:var(--fg);">
+            ${getPayMethodIcon(currentMethod)} ${currentMethod}
+            <span style="color:#f87171;margin-left:6px;font-weight:500;">— ยังไม่ชำระ</span>
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="cyclePaymentMethod()" class="flex-1 py-3 px-3 rounded-xl font-bold text-sm" style="background:var(--card);color:var(--muted);border:1px solid var(--border);cursor:pointer;font-family:'Kanit',sans-serif;transition:transform 0.1s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+            ${getPayMethodIcon(nextMethod)} เปลี่ยนเป็น${nextMethod}
+          </button>
+          <button onclick="completeUnpaidPayment()" class="flex-1 py-3 px-3 rounded-xl font-bold text-sm" style="background:${cBtn.bg};color:${cBtn.color};border:none;cursor:pointer;font-family:'Kanit',sans-serif;transition:transform 0.1s;box-shadow:0 4px 16px ${cBtn.shadow};" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+            ${cBtn.text}
+          </button>
+        </div>
+      `;
+
+      modal.classList.add('show');
+    }
+
+    function closeChangeMethodModal() {
+      document.getElementById('changeMethodModal').classList.remove('show');
+    }
+
+    function getPayMethodIcon(method) {
+      const icons = {
+        'เงินสด': '<i class="fa-solid fa-money-bill-wave" style="color:#4ade80;margin-right:6px;"></i>',
+        'โอนเงิน': '<i class="fa-solid fa-building-columns" style="color:#60a5fa;margin-right:6px;"></i>',
+        'สแกนไทยช่วยไทย': '<i class="fa-solid fa-qrcode" style="color:#c084fc;margin-right:6px;"></i>'
+      };
+      return icons[method] || '';
+    }
+
+    /** ซ้าย: เปลี่ยนวิธีชำระเงิน วนรอบ (paidStatus ยังคง N) */
+    async function cyclePaymentMethod() {
+      const order = getCurrentOrder();
+      if (!order) return;
+      const nextMethod = NEXT_METHOD[order.paymentMethod];
+      try {
+        await updateOrderField(order.id, 'สด/โอน/ไทยช่วยไทยพลัส', nextMethod);
+        closeChangeMethodModal();
+        renderOrder();
+        showToast(`ออเดอร์ #${order.id} เปลี่ยนเป็น${nextMethod}แล้ว`, 'info');
+      } catch (e) {}
+    }
+
+    /** ขวา: ยืนยันชำระเงินตามวิธีปัจจุบัน → paidStatus เป็น Y */
+    async function completeUnpaidPayment() {
+      const order = getCurrentOrder();
+      if (!order) return;
+      try {
+        await updateOrderField(order.id, 'จ่ายยัง', 'Y');
+        closeChangeMethodModal();
+        renderOrder();
+        showToast(`ออเดอร์ #${order.id} ${order.paymentMethod} ชำระเรียบร้อย`, 'success');
+      } catch (e) {}
+    }
+
+    // ============================================================
     // Status Stepper Interaction
     // ============================================================
-    async function advanceStatus() {
+    async function setOrderStatus(targetIndex) {
       const order = getCurrentOrder();
       if (!order) return;
-      const idx = STATUSES.indexOf(order.status);
-      if (idx < STATUSES.length - 1) {
-        const newStatus = STATUSES[idx + 1];
-        try {
-          await updateOrderField(order.id, 'สถานะ', newStatus);
-          renderOrder();
-          showToast(`ออเดอร์ #${order.id} → ${newStatus}`, 'success');
-        } catch (e) {}
-      }
-    }
-
-    async function revertStatus() {
-      const order = getCurrentOrder();
-      if (!order) return;
-      const idx = STATUSES.indexOf(order.status);
-      if (idx > 0) {
-        const newStatus = STATUSES[idx - 1];
-        try {
-          await updateOrderField(order.id, 'สถานะ', newStatus);
-          renderOrder();
-          showToast(`ออเดอร์ #${order.id} → ${newStatus}`, 'warning');
-        } catch (e) {}
-      }
+      const newStatus = STATUSES[targetIndex];
+      try {
+        await updateOrderField(order.id, 'สถานะ', newStatus);
+        renderOrder();
+        showToast(`ออเดอร์ #${order.id} → ${newStatus}`, targetIndex > STATUSES.indexOf(order.status) ? 'success' : 'warning');
+      } catch (e) {}
     }
 
     // ============================================================
-    // Payment Method Change
+    // Payment Method Change (จาก badge dropdown มุมล่างขวา)
     // ============================================================
     async function changePaymentMethod(newMethod) {
       const order = getCurrentOrder();
@@ -1030,11 +1142,11 @@
       }
       try {
         await updateOrderField(order.id, 'สด/โอน/ไทยช่วยไทยพลัส', newMethod);
-        // เมื่อเปลี่ยนวิธีชำระ ให้รีเซ็ตสถานะการชำระด้วย
-        if (newMethod === 'เงินสด') {
+        if (newMethod === 'เงินสด' || newMethod === 'สแกนไทยช่วยไทย') {
           await updateOrderField(order.id, 'จ่ายยัง', 'N');
         } else {
-          await updateOrderField(order.id, 'จ่ายยัง', 'รอตรวจสอบ');
+          const hasSlip = order.slipUrl && order.slipUrl.trim() !== '';
+          await updateOrderField(order.id, 'จ่ายยัง', hasSlip ? 'รอตรวจสอบ' : 'N');
         }
         closePayMethodDropdown();
         renderOrder();
@@ -1055,55 +1167,24 @@
     // Navigation
     // ============================================================
     function goNext() {
-      if (currentIndex < orders.length - 1) {
-        currentIndex++;
-        renderOrder('right');
-      }
+      if (currentIndex < orders.length - 1) { currentIndex++; renderOrder('right'); }
     }
     function goPrev() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderOrder('left');
-      }
+      if (currentIndex > 0) { currentIndex--; renderOrder('left'); }
     }
 
     // ============================================================
     // Event Listeners
     // ============================================================
     function initEventListeners() {
-      // ปุ่มนำทาง
       document.getElementById('btnNext').addEventListener('click', goNext);
       document.getElementById('btnPrev').addEventListener('click', goPrev);
-      document.getElementById('btnPay').addEventListener('click', openPayModal);
+      document.getElementById('btnPay').addEventListener('click', onCenterButtonClick);
 
-      // Status stepper — คลิกเพื่อเลื่อนสถานะ
       for (let i = 0; i < 3; i++) {
-        document.getElementById(`step${i}`).addEventListener('click', async () => {
-          const order = getCurrentOrder();
-          if (!order) return;
-          const currentIdx = STATUSES.indexOf(order.status);
-          if (i === currentIdx + 1) {
-            await advanceStatus();
-          } else if (i === currentIdx - 1) {
-            await revertStatus();
-          } else if (i > currentIdx) {
-            // ข้ามไปหลายขั้น — ตั้งค่าทีเดียว
-            try {
-              await updateOrderField(order.id, 'สถานะ', STATUSES[i]);
-              renderOrder();
-              showToast(`ออเดอร์ #${order.id} → ${STATUSES[i]}`, 'success');
-            } catch (e) {}
-          } else if (i < currentIdx) {
-            try {
-              await updateOrderField(order.id, 'สถานะ', STATUSES[i]);
-              renderOrder();
-              showToast(`ออเดอร์ #${order.id} → ${STATUSES[i]}`, 'warning');
-            } catch (e) {}
-          }
-        });
+        document.getElementById(`step${i}`).addEventListener('click', () => setOrderStatus(i));
       }
 
-      // Connection status dropdown (demo)
       const connStatus = document.getElementById('connStatus');
       connStatus.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1119,7 +1200,6 @@
         });
       });
 
-      // Payment method dropdown
       document.getElementById('payMethodBadge').addEventListener('click', (e) => {
         e.stopPropagation();
         closeConnDropdown();
@@ -1132,34 +1212,31 @@
         });
       });
 
-      // ปิด dropdown เมื่อคลิกที่อื่น
-      document.addEventListener('click', () => {
-        closeConnDropdown();
-        closePayMethodDropdown();
-      });
+      document.addEventListener('click', () => { closeConnDropdown(); closePayMethodDropdown(); });
 
-      // ปิด modal เมื่อคลิกพื้นหลัง
       document.getElementById('payModal').addEventListener('click', (e) => {
         if (e.target === e.currentTarget) closePayModal();
       });
+      document.getElementById('changeMethodModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeChangeMethodModal();
+      });
 
-      // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
-        // ไม่ทำงานเมื่อ modal เปิดอยู่
         if (document.getElementById('payModal').classList.contains('show')) {
           if (e.key === 'Escape') closePayModal();
           return;
         }
+        if (document.getElementById('changeMethodModal').classList.contains('show')) {
+          if (e.key === 'Escape') closeChangeMethodModal();
+          return;
+        }
         if (e.key === 'ArrowRight') goNext();
         else if (e.key === 'ArrowLeft') goPrev();
-        else if (e.key === 'Enter') openPayModal();
-        else if (e.key === '1') advanceStatus(); // กด 1 เพื่อเลื่อนสถานะไปข้างหน้า
+        else if (e.key === 'Enter') onCenterButtonClick();
       });
 
-      // ปิด dropdown เมื่อ scroll
       document.getElementById('drinkList').addEventListener('scroll', () => {
-        closeConnDropdown();
-        closePayMethodDropdown();
+        closeConnDropdown(); closePayMethodDropdown();
       });
     }
 
@@ -1173,9 +1250,8 @@
     // ============================================================
     function updateClock() {
       const now = new Date();
-      const h = String(now.getHours()).padStart(2, '0');
-      const m = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('clockDisplay').textContent = `${h}:${m}`;
+      document.getElementById('clockDisplay').textContent =
+        String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     }
 
     // ============================================================
@@ -1196,22 +1272,13 @@
     async function init() {
       updateClock();
       setInterval(updateClock, 10000);
-
       initEventListeners();
-
-      // จำลองสถานะ syncing → online เมื่อเริ่มต้น
       await loadOrders();
       renderOrder();
-
-      // หลังโหลดเสร็จ ให้เปลี่ยนเป็น online
-      setTimeout(() => {
-        if (GAS_CONFIG.USE_MOCK) setConnectionState('online');
-      }, 1200);
-
+      setTimeout(() => { if (GAS_CONFIG.USE_MOCK) setConnectionState('online'); }, 1200);
       startAutoRefresh();
     }
 
-    // เริ่มทำงานเมื่อ DOM พร้อม
     document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
